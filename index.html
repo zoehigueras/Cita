@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una pregunta ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: #ffe4ec;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        color: #e75480;
+        font-size: 34px;
+    }
+
+    .buttons {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+    }
+
+    button {
+        border: none;
+        padding: 15px 35px;
+        font-size: 20px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #yes {
+        background: #ff6b9a;
+        color: white;
+    }
+
+    #no {
+        background: #aaa;
+        color: white;
+        position: relative;
+    }
+
+    #final {
+        display: none;
+    }
+
+    #final h1 {
+        font-size: 40px;
+    }
+
+    #final img {
+        width: 250px;
+        max-width: 80vw;
+        border-radius: 20px;
+    }
+
+    #final h2 {
+        color: #e75480;
+        font-size: 25px;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -30px;
+        color: #ff8eae;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+
+<div class="container" id="question">
+
+    <h1>¿Quieres tener una cita conmigo? ❤️</h1>
+
+    <div class="buttons">
+
+        <button id="yes" onclick="sayYes()">
+            Sí ❤️
+        </button>
+
+        <button id="no" onclick="moveNo()">
+            No 🙄
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PANTALLA FINAL -->
+
+<div class="container" id="final">
+
+    <h1>¡LO SABÍA! ❤️</h1>
+
+    <img
+        src="https://media.tenor.com/2roX3uxz_68AAAAC/cat-space.gif"
+        alt="Gatito feliz"
+    >
+
+    <h2>😻💕</h2>
+
+    <p>Sabía que dirías que sí ❤️</p>
+
+</div>
+
+
+<script>
+
+// BOTÓN NO QUE ESCAPA
+
+function moveNo() {
+
+    const button = document.getElementById("no");
+
+    button.style.position = "fixed";
+
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+
+}
+
+
+// CUANDO PULSA SÍ
+
+function sayYes() {
+
+    document.getElementById("question").style.display = "none";
+
+    document.getElementById("final").style.display = "block";
+
+    createHearts();
+
+}
+
+
+// CORAZONES FLOTANDO
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+
+    }, 400);
+
+}
+
+</script>
+
+</body>
+</html>
